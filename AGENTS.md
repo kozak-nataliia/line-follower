@@ -38,6 +38,7 @@ BUTTON            = GPIO 0
 - Comments in English; keep them short.
 
 ## Status
-- Done: board flashes (tests/blink), sensor powers from 3V3.
-- Unknown: sensor value on line (0 or 1), which side is OUT1, which motor is left/right.
-- Next: tests/sensor_test → line-position logic without motors → tests/motor_test.
+- Done: board flashes (tests/blink); sensor on 3V3; sensor_test: 1 = black line, 0 = white, OUT1 left, OUT5 right (re-check after mounting).
+- Note: tape is narrower than sensor pitch → all-zero reading can mean line between two sensors; keep last seen side.
+- Unknown: which motor is left/right.
+- Next: tests/line_position (no motors) → tests/motor_test.
