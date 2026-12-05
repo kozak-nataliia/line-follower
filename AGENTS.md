@@ -38,7 +38,7 @@ BUTTON            = GPIO 0
 - Comments in English; keep them short.
 
 ## Status
-- Done: board flashes (tests/blink); sensor on 3V3; sensor_test: 1 = white (IR reflected), 0 = black OR nothing below (lifted); OUT1 left, OUT5 right (re-check after mounting).
+- Done: board flashes (tests/blink); sensor on 3V3; sensor_test: 1 = white (IR reflected), 0 = black OR nothing below (lifted); physical side of OUT1 on the robot NOT yet known (decide after mounting; code currently assumes OUT1 = left).
 - Note: all-0 = exit square / wide junction / lifted robot. All-1 may mean narrow tape between sensors (to verify); keep last seen side.
 - Unknown: which motor is left/right.
 - Next: tests/line_position (no motors) → tests/motor_test.

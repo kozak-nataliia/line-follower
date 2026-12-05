@@ -1,6 +1,6 @@
 // Step 2: line position logic without motors.
 // Move the sensor over the tape by hand and watch Serial (115200).
-// Sensor: 1 = IR reflected (white), 0 = black or nothing below. OUT1 = left, OUT5 = right.
+// Sensor: 1 = IR reflected (white), 0 = black or nothing below. OUT1 assumed left (not verified; flip WEIGHTS if mounted the other way).
 constexpr int SENSOR_PINS[5] = {36, 39, 34, 35, 32};  // OUT1..OUT5
 constexpr int WEIGHTS[5] = {-2, -1, 0, 1, 2};         // left negative
 constexpr int ON_LINE = 0;  // black gives 0
