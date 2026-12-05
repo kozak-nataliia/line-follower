@@ -43,6 +43,7 @@ BUTTON            = GPIO 0
 - Note: sensor_test was done with fingers, not tape. All-0 = exit square / wide junction / lifted robot.
 - Requirement: tape width is unknown → robot must auto-calibrate at start to any tape width (narrower or wider than sensor pitch). Sensor pitch: ~22.5 mm (centre to centre); typical tape 15–19 mm can fall between sensors.
 - Unknown: which motor is left/right.
-- line_position v1 tested on paper (wide strip: normal line = 2–3 sensors; narrow strips: 1 sensor + gaps). v2 written (calibration, groups, gap tolerance, 1 kHz read, decision filter), NOT yet tested.
+- line_position v3 tested by hand: calibration on IO0 works (all-black samples excluded), BETWEEN SENSORS works, branches detected. Hand tests are imprecise (speed/height vary, occasional 2-group readings of unclear origin) → final tuning (GAP_MS, DECISION_MS, junction confirmation by driving forward) on the moving robot.
+- L298N jumpers ENA–5V and 5V–ENB are fitted (both channels enabled).
 - Plan: PD/PID steering on position error (-2..+2); filter only decisions, not steering.
-- Next: test line_position v2 → tests/motor_test → PID line following.
+- Next: tests/motor_test → PID line following.
