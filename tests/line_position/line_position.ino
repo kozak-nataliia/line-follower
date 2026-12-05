@@ -1,6 +1,6 @@
 // Step 2 (v2): line position without motors.
 // Calibration at start, black groups, gap tolerance, filtered decisions.
-// Move the sensor by hand; Serial Monitor 115200. Press EN to restart + recalibrate.
+// Move the sensor by hand; Serial Monitor 115200. Press IO0 to (re)calibrate.
 //
 // Raw sensor: 1 = white (IR reflected), 0 = black. Below, black = 1.
 // OUT1 assumed left (not verified; flip WEIGHT order if mounted the other way).
@@ -8,6 +8,7 @@
 constexpr int SENSOR_PINS[5] = {36, 39, 34, 35, 32};  // OUT1..OUT5
 constexpr int BLACK_RAW = 0;
 constexpr int LED = 2;
+constexpr int BUTTON = 0;  // IO0, active LOW
 
 constexpr uint32_t READ_US = 1000;     // read sensors every 1 ms (1 kHz)
 constexpr uint32_t PRINT_MS = 100;     // print status every 100 ms
@@ -63,12 +64,12 @@ void printBits(uint8_t bits) {
 
 // ---------- calibration ----------
 
-int normalMax = 1;      // widest group that still counts as a normal line
+int normalMax = 2;      // widest group that still counts as a normal line (default until calibrated)
 bool gapsSeen = false;  // can the line fit between two sensors?
 
 void calibrate() {
   uint32_t widthCount[6] = {0, 0, 0, 0, 0, 0};
-  uint32_t total = 0, gapEvents = 0;
+  uint32_t total = 0, gapEvents = 0, allBlack = 0, samples = 0;
   bool prevBlack = false;
   float prevCenter = 0;
 
@@ -83,7 +84,9 @@ void calibrate() {
     last += READ_US;
 
     Reading r = readSensors();
-    if (r.groups == 1) { widthCount[r.width]++; total++; }
+    samples++;
+    if (r.width == 5) allBlack++;  // lifted or over a black area: not a line sample
+    else if (r.groups == 1) { widthCount[r.width]++; total++; }
     // Black disappeared while it was in the middle of the bar -> it slipped between sensors.
     if (r.groups == 0 && prevBlack && fabsf(prevCenter) < 2.0f) gapEvents++;
     prevBlack = r.groups > 0;
@@ -91,18 +94,32 @@ void calibrate() {
   }
   digitalWrite(LED, LOW);
 
-  if (total == 0) {
-    Serial.println("  No line seen! Using defaults. Press EN to retry.");
-  } else {
-    // Normal = any width seen in at least 10 % of line readings.
-    for (int w = 1; w <= 5; w++)
+  bool ok = true;
+  if (allBlack * 2 > samples) {
+    Serial.println("  WARNING: mostly ALL BLACK. Sensor too high (>1 cm) or over a black area.");
+    ok = false;
+  }
+  if (total < samples / 5) {
+    Serial.println("  WARNING: too few line readings. Sweep across the line, ~5 mm high.");
+    ok = false;
+  }
+  if (ok) {
+    // Normal = any width (1..4) seen in at least 10 % of line readings.
+    normalMax = 1;
+    for (int w = 1; w <= 4; w++)
       if (widthCount[w] * 10 >= total) normalMax = w;
+  } else {
+    Serial.println("  Calibration NOT applied. Press IO0 to retry.");
   }
   gapsSeen = gapEvents > 0;
 
   Serial.print("  width histogram (1..5): ");
   for (int w = 1; w <= 5; w++) { Serial.print(widthCount[w]); Serial.print(' '); }
   Serial.println();
+  Serial.print("  all-black readings: ");
+  Serial.print(allBlack);
+  Serial.print(" of ");
+  Serial.println(samples);
   Serial.print("  normal line width: up to ");
   Serial.print(normalMax);
   Serial.println(" sensor(s)");
@@ -122,7 +139,8 @@ float position = 0;         // steering error, kept when line is not visible
 
 State classify(const Reading& r, uint32_t now) {
   if (r.groups == 0) {
-    if (gapsSeen && lastInMiddle && now - lastBlackMs < GAP_MS) return BETWEEN;
+    // Line was in the middle a moment ago -> it is between two sensors, not lost.
+    if (lastInMiddle && now - lastBlackMs < GAP_MS) return BETWEEN;
     return LOST;
   }
   if (r.groups >= 2) return FORK;
@@ -157,12 +175,22 @@ void setup() {
   Serial.begin(115200);
   for (int pin : SENSOR_PINS) pinMode(pin, INPUT);
   pinMode(LED, OUTPUT);
-  delay(1000);
+  pinMode(BUTTON, INPUT_PULLUP);
+  delay(500);
+  Serial.println();
+  Serial.println("Hold the sensor ~5 mm above the line, then press IO0 to calibrate.");
+  while (digitalRead(BUTTON) == HIGH) delay(10);
   calibrate();
   lastReadUs = micros();
 }
 
 void loop() {
+  if (digitalRead(BUTTON) == LOW) {  // recalibrate any time
+    calibrate();
+    while (digitalRead(BUTTON) == LOW) delay(10);
+    lastReadUs = micros();
+  }
+
   uint32_t nowUs = micros();
   if (nowUs - lastReadUs >= READ_US) {
     lastReadUs += READ_US;
