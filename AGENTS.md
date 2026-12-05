@@ -42,4 +42,6 @@ BUTTON            = GPIO 0
 - Note: sensor_test was done with fingers, not tape. All-0 = exit square / wide junction / lifted robot.
 - Requirement: tape width is unknown → robot must auto-calibrate at start to any tape width (narrower or wider than sensor pitch). Sensor pitch: ~22.5 mm (centre to centre); typical tape 15–19 mm can fall between sensors.
 - Unknown: which motor is left/right.
-- Next: tests/line_position (no motors) → tests/motor_test.
+- line_position v1 tested on paper (wide strip: normal line = 2–3 sensors; narrow strips: 1 sensor + gaps). v2 written (calibration, groups, gap tolerance, 1 kHz read, decision filter), NOT yet tested.
+- Plan: PD/PID steering on position error (-2..+2); filter only decisions, not steering.
+- Next: test line_position v2 → tests/motor_test → PID line following.
