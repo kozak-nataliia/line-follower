@@ -40,6 +40,6 @@ BUTTON            = GPIO 0
 ## Status
 - Done: board flashes (tests/blink); sensor on 3V3; sensor_test: 1 = white (IR reflected), 0 = black OR nothing below (lifted); physical side of OUT1 on the robot NOT yet known (decide after mounting; code currently assumes OUT1 = left).
 - Note: sensor_test was done with fingers, not tape. All-0 = exit square / wide junction / lifted robot.
-- Requirement: tape width is unknown → robot must auto-calibrate at start to any tape width (narrower or wider than sensor pitch). Sensor pitch: not measured yet.
+- Requirement: tape width is unknown → robot must auto-calibrate at start to any tape width (narrower or wider than sensor pitch). Sensor pitch: ~22.5 mm (centre to centre); typical tape 15–19 mm can fall between sensors.
 - Unknown: which motor is left/right.
 - Next: tests/line_position (no motors) → tests/motor_test.
