@@ -42,7 +42,7 @@ BUTTON            = GPIO 0
 - Done: board flashes (tests/blink); sensor on 3V3; sensor_test: 1 = white (IR reflected), 0 = black OR nothing below (lifted); physical side of OUT1 on the robot NOT yet known (decide after mounting; code currently assumes OUT1 = left).
 - Note: sensor_test was done with fingers, not tape. All-0 = exit square / wide junction / lifted robot.
 - Requirement: tape width is unknown → robot must auto-calibrate at start to any tape width (narrower or wider than sensor pitch). Sensor pitch: ~22.5 mm (centre to centre); typical tape 15–19 mm can fall between sensors.
-- Unknown: which motor is left/right.
+- Motors wired: motor 1 green→OUTA, blue→OUTB; motor 2 white→OUTC, purple→OUTD. Unknown: which is left/right, which direction is forward.
 - line_position v3 tested by hand: calibration on IO0 works (all-black samples excluded), BETWEEN SENSORS works, branches detected. Hand tests are imprecise (speed/height vary, occasional 2-group readings of unclear origin) → final tuning (GAP_MS, DECISION_MS, junction confirmation by driving forward) on the moving robot.
 - L298N jumpers ENA–5V and 5V–ENB are fitted (both channels enabled).
 - L298N switch S1: released (out) = ON, pressed in = OFF (verified via 5V LED).
