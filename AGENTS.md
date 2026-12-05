@@ -1,0 +1,43 @@
+# AGENTS.md
+
+Context for AI coding assistants working in this repo. Keep it in sync with `docs/wiring.md` and `README.md`.
+
+## Project
+Hackathon line follower (Lviv, Dec 2026). Robot must: follow black matte electrical tape on white paper/cardboard, explore a line maze (T/+ junctions, dead ends = tape just ends, possible loops, exit = large black square, no walls), store the route, then re-run entry→exit as fast as possible. Firmware must be C++ and run on the ESP32. Auto-calibration at start is required. Optional: remote control and route visualization (Wi-Fi allowed for telemetry; logic stays on the MCU). Hardware may be modified but not replaced.
+
+## Hardware (fixed)
+- MCU: ESP32-WROOM-32 DevKit, 38 pins, CP2102, board "ESP32 Dev Module", Arduino core 3.x. **3.3 V logic, GPIO not 5 V tolerant.**
+- Motor driver: L298N (HW-093), ENA/ENB jumpered high, inputs IN1–IN4 take PWM. ~2 V drop.
+- Line sensor: 5-channel IR bar, digital push-pull outputs via 74HC14, powered from 3V3. No sensitivity trimmers.
+- Motors: 2 × TT 3–6 V. Battery: 2 × 18650 in series (6.0–8.4 V).
+- Built-in LED: GPIO2. Start button: IO0 (GPIO0, active LOW, readable after boot).
+
+## Pin map (source of truth: docs/wiring.md)
+```
+SENSOR OUT1..OUT5 = GPIO 36, 39, 34, 35, 32   (input only, no internal pull-ups)
+MOTOR  IN1, IN2   = GPIO 25, 26               (motor A)
+MOTOR  IN3, IN4   = GPIO 27, 13               (motor B)
+LED               = GPIO 2
+BUTTON            = GPIO 0
+```
+
+## Hard rules
+- Never put >3.3 V on any GPIO. Sensor stays on 3V3.
+- Never use GPIO 6–11. Avoid 0, 2, 5, 12, 15 for external hardware (except reading IO0 button / driving LED on 2).
+- GPIO 34–39 are input only.
+- ESP32 power: USB **or** L298N +5, never both.
+- Motor tests: short bursts (≤2 s), PWM ≤ ~60 %, always end in stop.
+- Any pin or hardware change → update `docs/wiring.md`, `README.md` and this file together.
+
+## Code conventions
+- Arduino `.ino`; each sketch in a folder with the same name.
+- Pins as `constexpr` at the top of the file. No magic numbers.
+- Non-blocking loop (`millis()`), avoid long `delay()` in the main firmware.
+- Serial at 115200 for debug.
+- Persist route data in flash via `Preferences` (NVS) so it survives power-off.
+- Comments in English; keep them short.
+
+## Status
+- Done: board flashes (tests/blink), sensor powers from 3V3.
+- Unknown: sensor value on line (0 or 1), which side is OUT1, which motor is left/right.
+- Next: tests/sensor_test → line-position logic without motors → tests/motor_test.
