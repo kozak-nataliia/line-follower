@@ -15,6 +15,15 @@ constexpr uint32_t CALIB_MS = 5000;    // calibration sweep duration
 constexpr uint32_t GAP_MS = 300;       // max time "line between sensors" (hand test value)
 constexpr uint32_t DECISION_MS = 10;   // a decision must hold this long (~5 mm at 0.5 m/s)
 
+// Types first: Arduino IDE auto-inserts function prototypes before the first function,
+// so every type used in a function signature must be defined above it.
+
+enum State { LINE, BETWEEN, LOST, LEFT_BRANCH, RIGHT_BRANCH, WIDE, ALL_BLACK, FORK };
+const char* STATE_NAMES[] = {
+  "LINE", "BETWEEN SENSORS", "LOST / DEAD END", "LEFT BRANCH",
+  "RIGHT BRANCH", "WIDE (junction?)", "ALL BLACK (exit / T / cross)", "FORK (2 lines)"
+};
+
 // ---------- reading ----------
 
 struct Reading {
@@ -106,12 +115,6 @@ void calibrate() {
 }
 
 // ---------- classification ----------
-
-enum State { LINE, BETWEEN, LOST, LEFT_BRANCH, RIGHT_BRANCH, WIDE, ALL_BLACK, FORK };
-const char* STATE_NAMES[] = {
-  "LINE", "BETWEEN SENSORS", "LOST / DEAD END", "LEFT BRANCH",
-  "RIGHT BRANCH", "WIDE (junction?)", "ALL BLACK (exit / T / cross)", "FORK (2 lines)"
-};
 
 uint32_t lastBlackMs = 0;
 bool lastInMiddle = false;  // last black group was not only at an edge

@@ -36,6 +36,7 @@ BUTTON            = GPIO 0
 - Serial at 115200 for debug.
 - Persist route data in flash via `Preferences` (NVS) so it survives power-off.
 - Comments in English; keep them short.
+- Define all types (enum/struct) above the first function: Arduino IDE auto-inserts prototypes before the first function.
 
 ## Status
 - Done: board flashes (tests/blink); sensor on 3V3; sensor_test: 1 = white (IR reflected), 0 = black OR nothing below (lifted); physical side of OUT1 on the robot NOT yet known (decide after mounting; code currently assumes OUT1 = left).
