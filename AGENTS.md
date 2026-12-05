@@ -45,5 +45,6 @@ BUTTON            = GPIO 0
 - Unknown: which motor is left/right.
 - line_position v3 tested by hand: calibration on IO0 works (all-black samples excluded), BETWEEN SENSORS works, branches detected. Hand tests are imprecise (speed/height vary, occasional 2-group readings of unclear origin) → final tuning (GAP_MS, DECISION_MS, junction confirmation by driving forward) on the moving robot.
 - L298N jumpers ENA–5V and 5V–ENB are fitted (both channels enabled).
+- L298N switch S1: released (out) = ON, pressed in = OFF (verified via 5V LED).
 - Plan: PD/PID steering on position error (-2..+2); filter only decisions, not steering.
 - Next: tests/motor_test → PID line following.
