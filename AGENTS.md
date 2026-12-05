@@ -3,7 +3,7 @@
 Context for AI coding assistants working in this repo. Keep it in sync with `docs/wiring.md` and `README.md`.
 
 ## Project
-Hackathon line follower (Lviv, Dec 2026). Robot must: follow black matte electrical tape on white paper/cardboard, explore a line maze (T/+ junctions, dead ends = tape just ends, possible loops, exit = large black square, no walls), store the route, then re-run entry→exit as fast as possible. Firmware must be C++ and run on the ESP32. Auto-calibration at start is required. Optional: remote control and route visualization (Wi-Fi allowed for telemetry; logic stays on the MCU). Hardware may be modified but not replaced.
+Hackathon line follower (Lviv, Dec 2026). Robot must: follow black matte electrical tape on white paper/cardboard, explore a line maze (T/+ junctions, dead ends = tape just ends, possible loops, exit = large black square, no walls), store the route, then re-run entry→exit as fast as possible. Firmware must be C++ and run on the ESP32. Auto-calibration at start is required. Optional: remote control and route visualization (Wi-Fi allowed for telemetry; logic stays on the MCU). Hardware may be modified but not replaced. Full rules and mentor clarifications: `docs/hackathon-rules.md`.
 
 ## Hardware (fixed)
 - MCU: ESP32-WROOM-32 DevKit, 38 pins, CP2102, board "ESP32 Dev Module", Arduino core 3.x. **3.3 V logic, GPIO not 5 V tolerant.**
