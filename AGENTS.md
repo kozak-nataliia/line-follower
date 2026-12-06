@@ -15,8 +15,8 @@ Hackathon line follower (Lviv, Dec 2026). Robot must: follow black matte electri
 ## Pin map (source of truth: docs/wiring.md)
 ```
 SENSOR OUT1..OUT5 = GPIO 36, 39, 34, 35, 32   (input only, no internal pull-ups)
-MOTOR  IN1, IN2   = GPIO 25, 26               (motor A)
-MOTOR  IN3, IN4   = GPIO 27, 13               (motor B)
+MOTOR  IN1, IN2   = GPIO 13, 27               (motor A, L298N A/B)
+MOTOR  IN3, IN4   = GPIO 26, 25               (motor B, L298N C/D)
 LED               = GPIO 2
 BUTTON            = GPIO 0
 ```

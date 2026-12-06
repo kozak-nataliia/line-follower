@@ -2,8 +2,8 @@
 // ESP32 on USB, motors on battery via L298N, GND shared, +5 wire NOT connected.
 // Sequence (once): A forward, A back, B forward, B back. 1 s each, 50 % speed.
 // Press EN to run again.
-constexpr int IN1 = 25, IN2 = 26;  // motor A
-constexpr int IN3 = 27, IN4 = 13;  // motor B
+constexpr int IN1 = 13, IN2 = 27;  // motor A (L298N A, B)
+constexpr int IN3 = 26, IN4 = 25;  // motor B (L298N C, D)
 constexpr int SPEED = 128;         // 0..255, keep <= ~150 for tests
 
 void drive(int pinFwd, int pinBack, int speed) {
