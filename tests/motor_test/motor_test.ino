@@ -1,10 +1,10 @@
 // Motor check. Run only with wheels in the air.
 // ESP32 on USB, motors on battery via L298N, GND shared, +5 wire NOT connected.
-// Sequence (once): A forward, A back, B forward, B back. 1 s each, 50 % speed.
+// Sequence (once): A forward, A back, B forward, B back. 1 s each, ~80 % speed.
 // Press EN to run again.
 constexpr int IN1 = 13, IN2 = 27;  // motor A (L298N A, B)
 constexpr int IN3 = 26, IN4 = 25;  // motor B (L298N C, D)
-constexpr int SPEED = 128;         // 0..255, keep <= ~150 for tests
+constexpr int SPEED = 200;         // 0..255. L298N drops ~2 V, so 50 % only hums; ~80 % needed
 
 void drive(int pinFwd, int pinBack, int speed) {
   // speed > 0: forward, < 0: backward, 0: stop

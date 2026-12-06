@@ -26,7 +26,7 @@ BUTTON            = GPIO 0
 - Never use GPIO 6–11. Avoid 0, 2, 5, 12, 15 for external hardware (except reading IO0 button / driving LED on 2).
 - GPIO 34–39 are input only.
 - ESP32 power: USB **or** L298N +5, never both.
-- Motor tests: short bursts (≤2 s), PWM ≤ ~60 %, always end in stop.
+- Motor tests: short bursts (≤2 s), always end in stop. L298N drops ~2 V: at 50 % PWM the TT motors only hum, use ~80 % (200/255) to start them.
 - Any pin or hardware change → update `docs/wiring.md`, `README.md` and this file together.
 
 ## Code conventions
