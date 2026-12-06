@@ -7,7 +7,7 @@ Hackathon line follower (Lviv, Dec 2026). Robot must: follow black matte electri
 
 ## Hardware (fixed)
 - MCU: ESP32-WROOM-32 DevKit, 38 pins, CP2102, board "ESP32 Dev Module", Arduino core 3.x. **3.3 V logic, GPIO not 5 V tolerant.**
-- Motor driver: L298N (HW-093), ENA/ENB jumpered high, inputs IN1–IN4 take PWM. ~2 V drop.
+- Motor driver: L298N (HW-093), ENA/ENB jumpered high, inputs = bottom row of the jumper header INA–IND (take PWM). ~2 V drop. The white 5-pin "VCC A B C D" connector (silkscreen MOTOR/STEP) is a stepper-motor OUTPUT, wired to OUTA–OUTD: never connect it to the ESP32.
 - Line sensor: 5-channel IR bar, digital push-pull outputs via 74HC14, powered from 3V3. No sensitivity trimmers.
 - Motors: 2 × TT 3–6 V. Battery: 2 × 18650 in series (6.0–8.4 V).
 - Built-in LED: GPIO2. Start button: IO0 (GPIO0, active LOW, readable after boot).
@@ -15,8 +15,8 @@ Hackathon line follower (Lviv, Dec 2026). Robot must: follow black matte electri
 ## Pin map (source of truth: docs/wiring.md)
 ```
 SENSOR OUT1..OUT5 = GPIO 36, 39, 34, 35, 32   (input only, no internal pull-ups)
-MOTOR  IN1, IN2   = GPIO 13, 27               (motor A, L298N A/B)
-MOTOR  IN3, IN4   = GPIO 26, 25               (motor B, L298N C/D)
+MOTOR  IN1, IN2   = GPIO 25, 26               (motor A, L298N INA/INB)
+MOTOR  IN3, IN4   = GPIO 27, 13               (motor B, L298N INC/IND)
 LED               = GPIO 2
 BUTTON            = GPIO 0
 ```

@@ -1,9 +1,9 @@
 // Static pin test (no PWM): each L298N control pin goes HIGH for 5 s, one at a time.
 // Use it to check the A/B/C/D LEDs on the L298N and to measure voltages.
 // Press IO0 to start. Press EN, then IO0, to run again.
-constexpr int PINS[4] = {13, 27, 26, 25};  // L298N A, B, C, D
-const char* NAMES[4] = {"A (GPIO13, pin 15, orange)", "B (GPIO27, pin 11, yellow)",
-                        "C (GPIO26, pin 10, green)", "D (GPIO25, pin 9, blue)"};
+constexpr int PINS[4] = {25, 26, 27, 13};  // L298N INA, INB, INC, IND
+const char* NAMES[4] = {"INA (GPIO25, pin 9)", "INB (GPIO26, pin 10)",
+                        "INC (GPIO27, pin 11)", "IND (GPIO13, pin 15)"};
 constexpr int BUTTON = 0;
 
 void setup() {

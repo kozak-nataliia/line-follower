@@ -2,8 +2,8 @@
 // Pin map: docs/wiring.md
 
 constexpr int SENSOR_PINS[5] = {36, 39, 34, 35, 32};  // OUT1..OUT5
-constexpr int IN1 = 13, IN2 = 27;                     // motor A (L298N A, B)
-constexpr int IN3 = 26, IN4 = 25;                     // motor B (L298N C, D)
+constexpr int IN1 = 25, IN2 = 26;                     // motor A (L298N INA, INB)
+constexpr int IN3 = 27, IN4 = 13;                     // motor B (L298N INC, IND)
 constexpr int LED = 2;
 constexpr int BUTTON = 0;  // IO0, active LOW
 
