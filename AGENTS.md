@@ -26,7 +26,7 @@ BUTTON            = GPIO 0
 - Never use GPIO 6–11. Avoid 0, 2, 5, 12, 15 for external hardware (except reading IO0 button / driving LED on 2).
 - GPIO 34–39 are input only.
 - ESP32 power: USB **or** L298N +5, never both.
-- Motor tests: short bursts (≤2 s), always end in stop. L298N drops ~2 V: at 50 % PWM the TT motors only hum, use ~80 % (200/255) to start them.
+- Motor tests: short bursts (≤2 s), always end in stop. L298N drops ~2 V. Verified 6.12: both motors spin at PWM 150, 200, 255, forward and backward (lower values untested). Earlier "only hum" was caused by wrong wiring, not low PWM.
 - Any pin or hardware change → update `docs/wiring.md`, `README.md` and this file together.
 
 ## Code conventions
@@ -47,4 +47,5 @@ BUTTON            = GPIO 0
 - L298N jumpers ENA–5V and 5V–ENB are fitted (both channels enabled).
 - L298N switch S1: released (out) = ON, pressed in = OFF (verified via 5V LED).
 - Plan: PD/PID steering on position error (-2..+2); filter only decisions, not steering.
-- Next: tests/motor_test → PID line following.
+- motor_test passed (6.12) after rewiring to INA–IND.
+- Next: mount on chassis → decide left/right motor + forward direction → PID line following.
