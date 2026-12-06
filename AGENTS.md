@@ -38,6 +38,21 @@ BUTTON            = GPIO 0
 - Comments in English; keep them short.
 - Define all types (enum/struct) above the first function: Arduino IDE auto-inserts prototypes before the first function.
 
+## Git workflow
+- `main` = only code tested on the real hardware. No direct commits to main.
+- One branch per step/feature (`chassis`, `pid`, `maze`, ...). Small commits are fine there.
+- Merge to main via PR with squash-merge (1 clean commit per feature) after it works on the robot.
+- Tags on milestones: `v0.1-electronics` (all parts tested separately), `v1.0-hackathon` (final).
+- Commit as the repo owner only; no co-author trailers, no AI mentions in code, commits or PRs.
+- Don't commit throwaway experiments; update docs together with code.
+
+## Planned layout
+- `firmware/`: split into `config.h` (pins, constants), `sensors.*`, `motors.*`, `pid.*`, `maze.*`.
+- `tests/`: one small sketch per part (keep).
+- `hardware/`: chassis models / STL (teammate).
+- `tools/`: optional telemetry viewer (Wi-Fi).
+- `.github/workflows/`: CI compile check of every sketch (arduino-cli, esp32 core).
+
 ## Status
 - Done: board flashes (tests/blink); sensor on 3V3; sensor_test: 1 = white (IR reflected), 0 = black OR nothing below (lifted); physical side of OUT1 on the robot NOT yet known (decide after mounting; code currently assumes OUT1 = left).
 - Note: sensor_test was done with fingers, not tape. All-0 = exit square / wide junction / lifted robot.
