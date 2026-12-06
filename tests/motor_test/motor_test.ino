@@ -1,10 +1,9 @@
 // Motor check. Run only with wheels in the air.
 // ESP32 on USB, motors on battery via L298N, GND shared, +5 wire NOT connected.
-// Sequence (once): A forward, A back, B forward, B back. 1 s each, ~80 % speed.
+// Sequence (once): each motor forward at 150, 200, 255, then backward at 255. 1 s each.
 // Press EN to run again.
 constexpr int IN1 = 13, IN2 = 27;  // motor A (L298N A, B)
 constexpr int IN3 = 26, IN4 = 25;  // motor B (L298N C, D)
-constexpr int SPEED = 200;         // 0..255. L298N drops ~2 V, so 50 % only hums; ~80 % needed
 
 void drive(int pinFwd, int pinBack, int speed) {
   // speed > 0: forward, < 0: backward, 0: stop
@@ -31,10 +30,17 @@ void setup() {
   stopAll();
   delay(2000);  // time to step back
 
-  step("A forward",  IN1, IN2,  SPEED);
-  step("A backward", IN1, IN2, -SPEED);
-  step("B forward",  IN3, IN4,  SPEED);
-  step("B backward", IN3, IN4, -SPEED);
+  // Ramp: find the lowest speed that actually turns each motor.
+  for (int s : {150, 200, 255}) {
+    Serial.print("speed "); Serial.println(s);
+    step("  A forward", IN1, IN2, s);
+  }
+  step("A backward 255", IN1, IN2, -255);
+  for (int s : {150, 200, 255}) {
+    Serial.print("speed "); Serial.println(s);
+    step("  B forward", IN3, IN4, s);
+  }
+  step("B backward 255", IN3, IN4, -255);
   Serial.println("done");
 }
 
