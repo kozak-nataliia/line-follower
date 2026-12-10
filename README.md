@@ -2,7 +2,7 @@
 
 Автономна машинка для хакатону: їде по чорній лінії, досліджує лабіринт, запам'ятовує маршрут і проходить його вдруге максимально швидко.
 
-Умови хакатону: [docs/hackathon-rules.md](docs/hackathon-rules.md) (оригінал: [docs/hackathon-rules.docx](docs/hackathon-rules.docx)).
+Умови хакатону: [docs/hackathon-rules.md](docs/hackathon-rules.md) (оригінал: [resources/hackathon-rules.docx](resources/hackathon-rules.docx)).
 
 ## Залізо
 
